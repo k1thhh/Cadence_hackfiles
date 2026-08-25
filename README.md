@@ -1,41 +1,81 @@
-# ⚙️ VLSI Full Adder Optimization & 4-Bit Multiplier Design
+# ⚙️ VLSI Full Adder Optimization & 4-Bit Multiplier
 
-A hackathon project for the **BECE303P – VLSI Systems Design** course at **VIT Chennai** (Winter 2024–25).
+A **transistor-level VLSI design and optimization project** developed using **Cadence Virtuoso** for the **BECE303P – VLSI Systems Design** course at VIT Chennai.
 
----
+The project compares **six different full-adder architectures**, analyzing their propagation delay before and after transistor sizing. The best-performing architecture is then selected and used as the core building block for a **4-bit binary multiplier**, demonstrating how transistor-level optimization can improve the performance of larger digital circuits.
 
-## 📝 Project Overview
+<p align="center">
 
-This project focuses on optimizing the performance of fundamental arithmetic circuits in VLSI using **Cadence Virtuoso**. We explored **six transistor-level implementations of a full adder**, tested each design for propagation delay under two conditions:
+<img src="https://img.shields.io/badge/Domain-VLSI-blue" alt="VLSI">
+<img src="https://img.shields.io/badge/Tool-Cadence%20Virtuoso-orange" alt="Cadence Virtuoso">
+<img src="https://img.shields.io/badge/Design-Transistor%20Level-green" alt="Transistor Level">
+<img src="https://img.shields.io/badge/Circuit-Full%20Adder-purple" alt="Full Adder">
+<img src="https://img.shields.io/badge/Application-4--Bit%20Multiplier-red" alt="4-Bit Multiplier">
 
-- Without transistor sizing
-- With optimized transistor sizing
+</p>
 
-The most efficient full adder design was then used as the core building block to implement a **4-bit binary multiplier** at the transistor level.
-
----
-
-## 🔧 Tools & Technologies
-
-- **Cadence Virtuoso** (schematic design & simulation)
-- **Linux environment** for EDA tools
-- Manual transistor sizing for W/L ratio optimization
+> 📄 Full project documentation: [`CADENCE_HACK.pdf`](CADENCE_HACK.pdf)
 
 ---
 
-## 📊 Results Summary
+## Why
 
-- Circuit 5 achieved the **least maximum delay** after sizing.
-- Significant improvement in performance was observed due to optimized sizing.
-- The optimized design was successfully used to build and simulate a **4-bit multiplier**.
-- Power and delay characteristics of each design were documented and compared.
+Full adders are fundamental building blocks in digital VLSI systems and are widely used in arithmetic circuits such as multipliers, ALUs, and processors.
 
----
+Although different full-adder architectures implement the same logical function, their transistor-level implementations can have significantly different **propagation delay and power characteristics**.
 
-## 📌 Key Takeaways
+Transistor sizing can further optimize circuit performance by modifying the **width-to-length (W/L) ratios** of individual transistors.
 
-- **Transistor sizing plays a crucial role** in delay and power optimization.
-- Simulation-based analysis enables better architectural decisions in arithmetic circuit design.
-- Efficient full adders directly influence the performance of higher-level units like multipliers.
+This project therefore:
 
+- **Compares six transistor-level full-adder architectures**
+- Evaluates their propagation delay before transistor sizing
+- Optimizes transistor dimensions for improved performance
+- Compares the designs again after sizing
+- Identifies the best-performing architecture
+- Uses the optimized full adder to design a **4-bit binary multiplier**
 
+## Features
+
+- 🔧 Six transistor-level full-adder architectures
+- 📐 Manual transistor sizing and `W/L` optimization
+- ⏱️ Propagation-delay comparison
+- ⚡ Before-and-after sizing analysis
+- 📊 Power and delay comparison
+- 🏆 Selection of the best-performing full adder
+- ✖️ Transistor-level 4-bit binary multiplier
+- 🔬 Cadence Virtuoso schematic design and simulation
+- 🐧 Linux-based EDA workflow
+- 📈 Circuit-level VLSI performance optimization
+
+## System Architecture
+
+```text
+                 Six Full Adder Designs
+                         │
+          ┌──────────────┼──────────────┐
+          │              │              │
+          ▼              ▼              ▼
+       Circuit 1      Circuit 2      Circuit 3
+          │              │              │
+          └──────────────┼──────────────┘
+                         │
+          ┌──────────────┼──────────────┐
+          │              │              │
+          ▼              ▼              ▼
+       Circuit 4      Circuit 5      Circuit 6
+          │              │              │
+          └──────────────┼──────────────┘
+                         ▼
+                Delay Comparison
+                         │
+              ┌──────────┴──────────┐
+              ▼                     ▼
+       Without Sizing          With Sizing
+              │                     │
+              └──────────┬──────────┘
+                         ▼
+                Best Full Adder
+                         │
+                         ▼
+                  4-Bit Multiplier
